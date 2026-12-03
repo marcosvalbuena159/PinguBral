@@ -1,0 +1,5 @@
+Pon aquí las imágenes de los campeones, una por personaje, con la clave como nombre:
+  elara.png, ronan.png, aven.png, esteban.png, fer.png, alec.png,
+  nilo.png, kael.png, nimaia.png, xale.png, aeryn.png, kova.png, arlen.png, leyla.png, adriana.png, kiro.png, thalia.png, tilay.png, ziven.png, philipe.png
+(Los personajes que faltan usarán su propia clave: imagenes/<clave>.png)
+Si falta una imagen, el juego muestra el emoji del personaje automáticamente.

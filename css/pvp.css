@@ -1,0 +1,91 @@
+/* ═══════════════════════════════════════════════════════
+   PVP.CSS — interfaz de la partida de pelea (arena 1 vs 1)
+═══════════════════════════════════════════════════════ */
+#game-wrap{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#04050f;}
+#game-wrap.hidden{display:none!important;}
+#game-inner{position:relative;}
+#cv{display:block;border-radius:14px;box-shadow:0 0 48px rgba(60,120,255,.15),0 0 0 1px rgba(100,150,255,.1);}
+#hud{position:absolute;top:0;left:0;right:0;pointer-events:none;padding:8px 10px;display:flex;justify-content:space-between;align-items:flex-start;}
+.hudp{display:flex;flex-direction:column;gap:3px;pointer-events:all;}
+.hudp.r{align-items:flex-end;}
+.pn{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:13px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);}
+.hb{width:155px;height:10px;background:rgba(0,0,0,.5);border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,.1);}
+.hf{height:100%;border-radius:5px;transition:width .15s;}
+.bb{width:155px;height:6px;background:rgba(0,0,0,.42);border-radius:3px;overflow:hidden;border:1px solid rgba(255,255,255,.07);}
+.bf{height:100%;border-radius:3px;transition:width .17s;}
+.rb2{width:155px;height:5px;background:rgba(0,0,0,.38);border-radius:3px;overflow:hidden;border:1px solid rgba(255,255,255,.06);}
+.rf2{height:100%;border-radius:3px;transition:width .1s;}
+.rl2{font-size:8px;color:rgba(255,255,255,.38);font-weight:700;}
+.skr{display:flex;gap:3px;margin-top:2px;}
+.sk{width:33px;height:33px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);position:relative;overflow:hidden;}
+.sk.cd::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.62);}
+.skcd{position:absolute;font-size:8px;font-weight:900;color:#fff;z-index:2;}
+.skk{position:absolute;bottom:1px;right:2px;font-size:6px;color:rgba(255,255,255,.4);z-index:3;}
+.bi{font-size:8px;font-weight:700;color:rgba(100,230,80,.82);display:none;}
+#statsbar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:14px;pointer-events:none;z-index:10;}
+.statbox{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:4px 10px;text-align:center;min-width:68px;}
+.sname{font-size:7px;color:rgba(255,255,255,.4);font-weight:700;text-transform:uppercase;}
+.sval{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:13px;color:#fff;}
+.ssub{font-size:7px;color:rgba(255,255,255,.3);}
+#ro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:100;}
+#ro.hidden{display:none!important;}
+#rb{background:rgba(4,5,15,.94);backdrop-filter:blur(10px);border-radius:15px;width:460px;padding:26px 34px;text-align:center;border:1.5px solid rgba(255,255,255,.11);}
+#rb h2{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:28px;color:#fff;margin-bottom:4px;}
+#rb .rmsg{color:rgba(255,255,255,.46);font-size:11px;margin-bottom:14px;}
+.fstats{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:11px;}
+.fstats th{color:rgba(255,255,255,.35);font-weight:700;padding:4px 8px;text-align:center;font-size:9px;text-transform:uppercase;}
+.fstats td{padding:5px 8px;text-align:center;border-top:1px solid rgba(255,255,255,.06);}
+.fstats .pnc{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:12px;}
+.rbtns{display:flex;gap:8px;justify-content:center;}
+#game-cbar{position:absolute;bottom:-28px;left:0;right:0;display:flex;justify-content:center;gap:18px;color:rgba(255,255,255,.28);font-size:9px;}
+.ctrl{text-align:center;}
+.ctrl strong{display:block;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:2px;}
+.k{display:inline-block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:3px;padding:1px 4px;font-size:7px;color:rgba(255,255,255,.65);font-weight:700;}
+.cf-shield-bar{height:4px;border-radius:2px;background:rgba(160,120,255,.15);margin-top:2px;overflow:hidden;}
+.cf-shield-fill{height:100%;background:linear-gradient(90deg,#7a44cc,#c0a0ff);border-radius:2px;transition:width .3s;}
+
+/* ── Tamaño: el canvas (860×520) se escala a la pantalla ── */
+#game-inner{width:min(100vw,calc((100dvh - 44px) * 1.6538),1100px);}
+#cv{width:100%;height:auto;}
+.statfase{background:rgba(255,200,50,.07);border-color:rgba(255,200,50,.18);}
+.ctrl-base{color:rgba(255,200,80,.58);}
+.ctrl-esc{color:rgba(255,180,80,.5);}
+
+/* ── Nivel dentro de la partida (1-10) ── */
+.lvl-row{display:flex;align-items:center;gap:5px;width:155px;}
+.hudp.r .lvl-row{flex-direction:row-reverse;}
+.lvl-b{font-size:9px;font-weight:900;color:#ffd060;background:rgba(0,0,0,.55);border:1px solid rgba(255,208,96,.4);border-radius:5px;padding:1px 5px;white-space:nowrap;}
+.xpb{flex:1;height:4px;background:rgba(0,0,0,.5);border-radius:2px;overflow:hidden;}
+.xpf{height:100%;width:0;background:linear-gradient(90deg,#c8960c,#ffd060);transition:width .2s;}
+
+/* ── Controles táctiles (se muestran solo en pantallas táctiles) ── */
+#touch-ui,#btn-salir-pvp,#rotar-aviso{display:none;}
+.touch-side{position:fixed;bottom:12px;display:flex;align-items:flex-end;gap:10px;pointer-events:none;z-index:20;}
+.touch-side.l{left:max(12px,env(safe-area-inset-left));}
+.touch-side.r{right:max(12px,env(safe-area-inset-right));flex-direction:row-reverse;}
+.joy{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);position:relative;pointer-events:auto;touch-action:none;}
+.joy-k{position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.5);transform:translate(-50%,-50%);pointer-events:none;}
+.touch-skills{display:flex;flex-direction:column;gap:7px;pointer-events:auto;}
+.touch-sk{width:46px;height:46px;border-radius:50%;border:2px solid;background:rgba(0,0,0,.45);font-size:20px;color:#fff;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;}
+.touch-sk:active{background:rgba(255,255,255,.25);}
+#btn-salir-pvp{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:21;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff;font-size:14px;}
+#rotar-aviso{position:fixed;inset:0;z-index:400;background:#04050f;align-items:center;justify-content:center;font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:20px;text-align:center;padding:30px;}
+
+@media (pointer:coarse){
+  #touch-ui,#btn-salir-pvp{display:block;}
+  #game-cbar{display:none;}
+}
+@media (pointer:coarse) and (orientation:portrait){
+  #rotar-aviso{display:flex;}
+}
+/* HUD más compacto en pantallas chicas */
+@media (max-width:900px){
+  .hb,.bb,.rb2,.lvl-row{width:105px;}
+  .pn{font-size:11px;}
+  .sk{width:26px;height:26px;}
+  .skk{display:none;}
+  #statsbar{gap:5px;top:4px;}
+  .statbox{min-width:40px;padding:2px 6px;}
+  .statfase{display:none;}
+  #rb{width:min(460px,92vw);padding:18px 20px;}
+}

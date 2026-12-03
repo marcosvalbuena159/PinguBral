@@ -1,0 +1,3 @@
+/* KAEL — estilos propios del personaje (guarida + carta) */
+[data-pj="kael"] { --pj:#ffd080; --pj-glow:#ffd08055; }
+.carta[data-pj="kael"] .carta-arte { background:radial-gradient(circle at 50% 35%, #ffd08055, #ffd0800f 70%, transparent); }

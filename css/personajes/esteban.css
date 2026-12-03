@@ -1,0 +1,3 @@
+/* ESTEBAN — estilos propios del personaje (guarida + carta) */
+[data-pj="esteban"] { --pj:#ffe844; --pj-glow:#ffe84455; }
+.carta[data-pj="esteban"] .carta-arte { background:radial-gradient(circle at 50% 35%, #ffe84455, #ffe8440f 70%, transparent); }

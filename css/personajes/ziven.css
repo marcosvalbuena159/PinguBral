@@ -1,0 +1,3 @@
+/* ZIVEN — estilos propios del personaje (guarida + carta) */
+[data-pj="ziven"] { --pj:#2fd5ff; --pj-glow:#2fd5ff55; }
+.carta[data-pj="ziven"] .carta-arte { background:radial-gradient(circle at 50% 35%, #2fd5ff55, #ffd36b14 70%, transparent); }

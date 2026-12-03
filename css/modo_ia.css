@@ -1,0 +1,67 @@
+/* ═══════════════════════════════════════════════════════
+   MODO_IA.CSS — pantalla de 1 vs IA (mapa hexágono)
+   · selector de dificultad en la selección de personajes
+   · minimapa, marcador de núcleos y de la torre central dentro de la partida
+═══════════════════════════════════════════════════════ */
+
+/* ── Selector de dificultad ── */
+.cs-difbox{margin-bottom:14px;padding:12px 14px;border-radius:18px;background:var(--vidrio,rgba(255,255,255,.05));border:1px solid var(--linea,rgba(255,255,255,.12));max-width:760px;}
+.cs-dif-t{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:14px;margin-bottom:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.cs-dif-t small{font-family:Nunito,system-ui,sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.55);}
+.cs-difs{display:flex;gap:9px;flex-wrap:wrap;}
+.cs-dif{flex:1 1 150px;min-width:140px;text-align:left;padding:9px 12px;border-radius:13px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:rgba(255,255,255,.75);cursor:pointer;font-family:inherit;transition:transform .12s,background .15s,border-color .15s;}
+.cs-dif:hover{transform:translateY(-1px);background:rgba(255,255,255,.09);}
+.cs-dif b{display:block;font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:14px;font-weight:400;color:#fff;margin-bottom:2px;}
+.cs-dif span{display:block;font-size:10.5px;line-height:1.3;color:rgba(255,255,255,.55);font-weight:700;}
+.cs-dif.on{border-color:var(--dc);background:color-mix(in srgb,var(--dc) 20%,transparent);box-shadow:0 0 0 1px var(--dc) inset,0 4px 18px color-mix(in srgb,var(--dc) 25%,transparent);}
+.cs-dif.on span{color:rgba(255,255,255,.8);}
+
+/* ── HUD sobre el canvas ── */
+#ia-hud{position:absolute;inset:0;pointer-events:none;z-index:8;}
+#ia-mm{position:absolute;right:8px;bottom:8px;width:min(24%,230px);height:auto;aspect-ratio:230/139;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);background:rgba(8,10,28,.55);box-shadow:0 4px 18px rgba(0,0,0,.45);}
+.ia-pill{position:absolute;left:50%;transform:translateX(-50%);padding:3px 11px;border-radius:999px;background:rgba(10,8,28,.66);border:1px solid rgba(255,255,255,.16);font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:11px;color:#e6defa;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.7);}
+#ia-torre{top:46px;}
+#ia-torre.on{color:#fff;border-color:#c28cff;background:rgba(80,30,130,.72);box-shadow:0 0 14px rgba(194,140,255,.55);animation:ia-pulso 1.1s ease-in-out infinite;}
+#ia-nuc{top:70px;font-size:10.5px;}
+#ia-nuc b{font-weight:400;}
+#ia-nuc .rm{display:inline-flex;gap:3px;vertical-align:middle;margin-right:4px;}
+#ia-nuc .rm i{display:block;width:9px;height:9px;transform:rotate(45deg);border:1px solid rgba(0,0,0,.55);background:#d8c8ff;}
+#ia-nuc .rm i.o1{background:#5ab0ff;box-shadow:0 0 6px #5ab0ff;}
+#ia-nuc .rm i.o2{background:#ff6b5a;box-shadow:0 0 6px #ff6b5a;}
+.ia-aviso{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);padding:3px 12px;border-radius:999px;background:rgba(14,60,24,.72);border:1px solid rgba(120,230,110,.55);color:#c8ffb4;font-size:10.5px;font-weight:800;white-space:nowrap;opacity:0;transition:opacity .2s;}
+.ia-aviso.on{opacity:1;}
+@keyframes ia-pulso{50%{box-shadow:0 0 22px rgba(194,140,255,.9);}}
+
+/* ── Pantallas chicas / táctiles ── */
+@media (max-width:900px){
+  .ia-pill{font-size:9px;padding:2px 8px;}
+  #ia-torre{top:42px;}
+  #ia-nuc{top:61px;font-size:9px;}
+  #ia-nuc .rm i{width:7px;height:7px;}
+  #ia-mm{width:min(26%,170px);right:5px;bottom:5px;border-radius:9px;}
+  .ia-aviso{bottom:6px;font-size:9px;}
+  .cs-dif{flex-basis:100px;min-width:100px;padding:7px 9px;}
+  .cs-dif span{display:none;}
+}
+@media (pointer:coarse){
+  .ia-aviso{bottom:auto;top:92px;}
+}
+
+/* ── Paneles de arriba compactos en 1 vs IA: solo personaje · nivel · pasiva (más mapa a la vista) ── */
+.ps{display:none;}
+#game-wrap.ia-modo #hud .ps{display:block;max-width:150px;font-size:10px;font-weight:800;color:#d9c8ff;text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#game-wrap.ia-modo #hud .hb,
+#game-wrap.ia-modo #hud .bb,
+#game-wrap.ia-modo #hud [id$="_blbl"],
+#game-wrap.ia-modo #hud .skr{display:none;}
+#game-wrap.ia-modo #hud .hudp{padding:5px 9px 6px;gap:2px;border-radius:13px;}
+#game-wrap.ia-modo #hud .lvl-row,
+#game-wrap.ia-modo #hud .rb2{width:112px;}
+#game-wrap.ia-modo #hud .rl2{font-size:9px;color:rgba(255,255,255,.6);}
+/* habilidades de tu pingüino: esquina inferior izquierda (en celular están los botones táctiles) */
+#ia-hud .ia-skills{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;margin:0;pointer-events:none;}
+@media (pointer:coarse),(max-width:900px){ #ia-hud .ia-skills{display:none;} }
+@media (max-width:900px){
+  #game-wrap.ia-modo #hud .ps{font-size:8.5px;max-width:105px;}
+  #game-wrap.ia-modo #hud .lvl-row,#game-wrap.ia-modo #hud .rb2{width:80px;}
+}

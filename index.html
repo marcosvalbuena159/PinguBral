@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<title>PenguBrawl</title>
+
+<!-- CSS: pantallas -->
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/guarida.css">
+<link rel="stylesheet" href="css/pvp.css">
+<link rel="stylesheet" href="css/modo_ia.css">
+<link rel="stylesheet" href="css/cartas.css">
+<link rel="stylesheet" href="css/tema.css">
+<!-- CSS: un archivo por personaje -->
+<link rel="stylesheet" href="css/personajes/elara.css">
+<link rel="stylesheet" href="css/personajes/ronan.css">
+<link rel="stylesheet" href="css/personajes/aven.css">
+<link rel="stylesheet" href="css/personajes/esteban.css">
+<link rel="stylesheet" href="css/personajes/fer.css">
+<link rel="stylesheet" href="css/personajes/alec.css">
+<link rel="stylesheet" href="css/personajes/nilo.css">
+<link rel="stylesheet" href="css/personajes/kael.css">
+<link rel="stylesheet" href="css/personajes/nimaia.css">
+<link rel="stylesheet" href="css/personajes/xale.css">
+<link rel="stylesheet" href="css/personajes/aeryn.css">
+<link rel="stylesheet" href="css/personajes/kova.css">
+<link rel="stylesheet" href="css/personajes/arlen.css">
+<link rel="stylesheet" href="css/personajes/leyla.css">
+<link rel="stylesheet" href="css/personajes/adriana.css">
+<link rel="stylesheet" href="css/personajes/kiro.css">
+<link rel="stylesheet" href="css/personajes/thalia.css">
+<link rel="stylesheet" href="css/personajes/tilay.css">
+<link rel="stylesheet" href="css/personajes/ziven.css">
+<link rel="stylesheet" href="css/personajes/philipe.css">
+</head>
+<body>
+
+<!-- ═══ 1. ENTRAR AL JUEGO ═══ -->
+<div id="login" class="auth-screen">
+  <canvas id="login-canvas" class="pano"></canvas>
+  <div class="auth-veil"></div>
+  <div id="login-content">
+    <div class="auth-logo">PenguBrawl</div>
+    <div class="auth-div"></div>
+    <div class="auth-tag">Destruye · Conquista · Domina</div>
+    <div class="lform auth-card">
+      <input class="linput" id="li-u" type="text" placeholder="Usuario" maxlength="16" autocomplete="off">
+      <input class="linput" id="li-p" type="password" placeholder="Contraseña" maxlength="32" autocomplete="off">
+      <div class="lerr" id="li-err"></div>
+      <button class="btn btn-gold btn-jugar" onclick="doLogin()">JUGAR</button>
+      <div class="lform-row">
+        <button class="btn btn-s btn-sm" onclick="doGuest()">👤 Invitado</button>
+        <button class="btn btn-s btn-sm" onclick="showReg()">✨ Registrarse</button>
+      </div>
+    </div>
+  </div>
+  <div id="auth-bar"></div>
+</div>
+
+<div id="register" class="auth-screen hidden">
+  <canvas id="reg-canvas" class="pano"></canvas>
+  <div class="auth-veil"></div>
+  <div class="reg-box">
+    <div class="reg-titulo">Crear Cuenta</div>
+    <div class="reg-sub">¡Únete a la arena!</div>
+    <div class="lform auth-card">
+      <input class="linput" id="ru" type="text" placeholder="Usuario (mín 3)" maxlength="16" autocomplete="off">
+      <input class="linput" id="rp" type="password" placeholder="Contraseña (mín 4)" maxlength="32" autocomplete="off">
+      <input class="linput" id="rp2" type="password" placeholder="Confirmar contraseña" maxlength="32" autocomplete="off">
+      <div class="lerr" id="reg-err"></div>
+      <button class="btn btn-gold" onclick="doReg()">✨ Crear Cuenta</button>
+      <button class="btn btn-s btn-sm" onclick="showLogin()">← Volver al login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTENEDOR DE PANTALLAS ═══ -->
+<div id="dashboard" class="hidden">
+  <div id="topbar">
+    <div id="tb-logo">PenguBrawl</div>
+    <div class="tb-sep"></div>
+    <div id="tb-profile"><div class="tb-avatar">🐧</div><div id="tb-pname">—</div></div>
+    <button class="btn btn-s btn-sm tb-salir" onclick="showLogin()">🚪 Salir</button>
+  </div>
+
+  <div id="body">
+    <!-- Navegación: barra lateral en PC, barra inferior en celular -->
+    <nav id="sidebar">
+      <div class="snav active" onclick="navTo('home')" data-page="home"><span class="ni">🏠</span><span class="nt">Inicio</span></div>
+      <div class="snav" onclick="navTo('modesel')" data-page="modesel"><span class="ni">⚔️</span><span class="nt">Jugar</span></div>
+      <div class="snav" onclick="navTo('guarida')" data-page="guarida"><span class="ni">🎒</span><span class="nt">Guarida</span></div>
+    </nav>
+
+    <div id="content">
+
+      <!-- 2. MENÚ PRINCIPAL -->
+      <div class="page home-fullscreen" id="page-home">
+        <div class="home-bg" id="home-bg"><canvas id="home-canvas" class="pano"></canvas><div class="home-bg-overlay"></div></div>
+        <div class="home-title-block">
+          <div class="home-game-title">PenguBrawl</div>
+          <div class="home-game-sub"><span id="home-count">0</span> personajes · Arena + Cartas</div>
+        </div>
+        <div class="home-card">
+          <div class="hc-av">🐧</div>
+          <div class="hc-info"><div class="hc-name" id="hc-name">—</div><div class="hc-wl"><span class="w">🏆 <b id="hc-w">0</b></span><span class="l">💔 <b id="hc-l">0</b></span><span class="c">🃏 <b id="hc-c">0</b></span></div></div>
+        </div>
+        <div class="home-bottom-right">
+          <button class="home-play-btn" onclick="navTo('modesel')">⚔️ JUGAR</button>
+        </div>
+      </div>
+
+      <!-- 3. SELECCIÓN DE MODO -->
+      <div class="page hidden" id="page-modesel">
+        <div class="page-header"><div><div class="page-title">Seleccionar Modo</div><div class="page-sub">Elige cómo quieres jugar</div></div></div>
+        <div class="mode-tabs">
+          <div class="mode-tab active" id="mt-offline" onclick="setModeTab('offline')">🖥️ Sin Conexión</div>
+          <div class="mode-tab" id="mt-online" onclick="setModeTab('online')">🌐 En Línea</div>
+        </div>
+        <div class="hex-wrap" id="hex-modes"></div>
+      </div>
+
+      <!-- 4. GUARIDA (personajes + cartas) -->
+      <div class="page hidden" id="page-guarida">
+        <div class="page-header"><div><div class="page-title">🎒 Guarida Polar</div><div class="page-sub">Tus personajes, tus cartas y los fondos del menú</div></div></div>
+        <div class="guarida-tabs">
+          <div class="gtab active" data-tab="chars" onclick="setGTab(this,'chars')">Personajes</div>
+          <div class="gtab" data-tab="cartas" onclick="setGTab(this,'cartas')">Cartas</div>
+          <div class="gtab" data-tab="fondos" onclick="setGTab(this,'fondos')">Fondos</div>
+        </div>
+        <div id="guarida-content"><div id="guarida-inner"></div></div>
+      </div>
+
+      <!-- Selección de personajes (la usan Arena y Cartas) -->
+      <div class="page hidden" id="page-charsel">
+        <div class="page-header"><div><div class="page-title" id="charsel-titulo">⚔️ Selección de Personajes</div>
+          <div class="page-sub">Elige para quién es cada personaje</div></div></div>
+        <div class="cs-tgts">
+          <button class="cs-tgt active" data-t="1" onclick="setSelTarget(1)">Jugador 1</button>
+          <button class="cs-tgt" data-t="2" id="cs-t2" onclick="setSelTarget(2)">Jugador 2</button>
+          <span class="cs-hint" id="cs-hint">PC: clic = P1 · clic derecho = P2</span>
+        </div>
+        <div class="cs-difbox hidden" id="cs-difbox"></div>
+        <div class="cs-escbox">
+          <div class="cs-esc-t">🗺️ Mapa de la partida <span class="esc-actual"></span></div>
+          <div data-esc-selector="mapa"></div>
+        </div>
+        <div class="cs-cats" id="cs-cats"></div>
+        <div class="cs-grid" id="cg"></div>
+        <div class="cs-info">
+          <div class="sib2"><span>Jugador 1</span><span id="p1s">—</span></div>
+          <div class="sib2"><span id="cs-l2">Jugador 2</span><span id="p2s">—</span></div>
+          <button class="btn btn-p" id="fight-btn" onclick="confirmarSeleccion()" disabled>¡Pelear! 🥊</button>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /body -->
+</div><!-- /dashboard -->
+
+<!-- ═══ PARTIDA ARENA (pvp) ═══ -->
+<div id="game-wrap" class="hidden">
+  <div id="rotar-aviso">📱 Gira el celular en horizontal</div>
+  <div id="game-inner">
+    <canvas id="cv"></canvas>
+    <div id="hud"><div class="hudp" id="h1"></div><div class="hudp r" id="h2"></div></div>
+    <div id="statsbar">
+      <div class="statbox"><div class="sname" id="sb1n">P1</div><div class="sval" id="sb1d">0</div><div class="ssub">daño</div></div>
+      <div class="statbox"><div class="sval" id="sb1k">0/0</div><div class="ssub">k/m</div></div>
+      <div class="statbox statfase"><div class="sname">FASE</div><div class="sval" id="sbph">—</div></div>
+      <div class="statbox"><div class="sval" id="sb2k">0/0</div><div class="ssub">k/m</div></div>
+      <div class="statbox"><div class="sname" id="sb2n">P2</div><div class="sval" id="sb2d">0</div><div class="ssub">daño</div></div>
+    </div>
+    <div id="touch-ui"></div>
+    <button id="btn-salir-pvp" onclick="exitGame()">✕</button>
+    <div id="ro" class="hidden">
+      <div id="rb">
+        <h2 id="rt">🏆 Winner!</h2><p class="rmsg" id="rs">¡Gran batalla!</p>
+        <table class="fstats" id="fstats"></table>
+        <div class="rbtns">
+          <button class="btn btn-s btn-sm" onclick="exitGame()">Menú</button>
+          <button class="btn btn-s btn-sm" onclick="goCharSel()">Cambiar</button>
+          <button class="btn btn-p btn-sm" onclick="startGame()">Revancha 🔄</button>
+        </div>
+      </div>
+    </div>
+    <div id="game-cbar">
+      <div class="ctrl"><strong>P1 Mover</strong><span class="k">W</span><span class="k">A</span><span class="k">S</span><span class="k">D</span></div>
+      <div class="ctrl"><strong>P1 Skills</strong><span class="k">1</span><span class="k">2</span><span class="k">3</span></div>
+      <div class="ctrl"><strong>P2 Mover</strong><span class="k">↑</span><span class="k">←</span><span class="k">↓</span><span class="k">→</span></div>
+      <div class="ctrl"><strong>P2 Skills</strong><span class="k">I</span><span class="k">O</span><span class="k">P</span></div>
+      <div class="ctrl"><strong>🏠 Base</strong><span class="ctrl-base">Solo el ataque normal daña la base</span></div>
+      <div class="ctrl"><strong>ESC</strong><span class="ctrl-esc">Salir</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PARTIDA CARTAS ═══ -->
+<div id="cartas-wrap" class="hidden">
+  <canvas id="cartas-canvas" class="pano"></canvas>
+  <div class="ct-velo"></div>
+  <div class="ct-top">
+    <button class="btn btn-s btn-sm" onclick="salirCartas()">✕ Salir</button>
+    <div id="ct-ronda">Ronda 1</div>
+    <div id="ct-asp">Sin aspecto</div>
+  </div>
+  <div class="ct-mesa">
+    <div class="ct-lado ct-p1" id="ct-j1"></div>
+    <div class="ct-centro" id="ct-centro"></div>
+    <div class="ct-lado ct-p2" id="ct-j2"></div>
+  </div>
+  <div id="ct-fin" class="hidden">
+    <div class="ct-fin-box">
+      <h2 id="ct-fin-titulo">🏆</h2>
+      <p id="ct-fin-msg"></p>
+      <div class="rbtns">
+        <button class="btn btn-s btn-sm" onclick="salirCartas()">Menú</button>
+        <button class="btn btn-p btn-sm" onclick="revanchaCartas()">Revancha 🔄</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ JS ═══ (el orden importa: registro → personajes → pantallas) -->
+<script src="js/personajes/_registro.js"></script>
+<script src="js/personajes/elara.js"></script>
+<script src="js/personajes/ronan.js"></script>
+<script src="js/personajes/aven.js"></script>
+<script src="js/personajes/esteban.js"></script>
+<script src="js/personajes/fer.js"></script>
+<script src="js/personajes/alec.js"></script>
+<script src="js/personajes/nilo.js"></script>
+<script src="js/personajes/kael.js"></script>
+<script src="js/personajes/nimaia.js"></script>
+<script src="js/personajes/xale.js"></script>
+<script src="js/personajes/aeryn.js"></script>
+<script src="js/personajes/kova.js"></script>
+<script src="js/personajes/arlen.js"></script>
+<script src="js/personajes/leyla.js"></script>
+<script src="js/personajes/adriana.js"></script>
+<script src="js/personajes/kiro.js"></script>
+<script src="js/personajes/thalia.js"></script>
+<script src="js/personajes/tilay.js"></script>
+<script src="js/personajes/ziven.js"></script>
+<script src="js/personajes/philipe.js"></script>
+<script src="js/escenarios.js"></script>
+<script src="js/arena_arte.js"></script>
+<script src="js/main.js"></script>
+<script src="js/guarida.js"></script>
+<script src="js/pvp.js"></script>
+<script src="js/ia_bot.js"></script>
+<script src="js/modo_ia.js"></script>
+<script src="js/cartas.js"></script>
+</body>
+</html>
