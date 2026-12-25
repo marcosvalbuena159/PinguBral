@@ -1,0 +1,3 @@
+/* ADRIANA — estilos propios del personaje (guarida + carta) */
+[data-pj="adriana"] { --pj:#e6c35c; --pj-glow:#e6c35c55; }
+.carta[data-pj="adriana"] .carta-arte { background:radial-gradient(circle at 50% 35%, #e6c35c55, #e6c35c0f 70%, transparent); }

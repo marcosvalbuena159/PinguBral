@@ -1,0 +1,3 @@
+/* JEXAR — estilos propios del personaje (guarida + carta) */
+[data-pj="jexar"] { --pj:#e8a45a; --pj-glow:#e8a45a55; }
+.carta[data-pj="jexar"] .carta-arte { background:radial-gradient(circle at 50% 35%, #e8a45a55, #b8c7d614 70%, transparent); }

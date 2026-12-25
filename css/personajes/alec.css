@@ -1,0 +1,3 @@
+/* ALEC — estilos propios del personaje (guarida + carta) */
+[data-pj="alec"] { --pj:#e8a020; --pj-glow:#e8a02055; }
+.carta[data-pj="alec"] .carta-arte { background:radial-gradient(circle at 50% 35%, #e8a02055, #e8a0200f 70%, transparent); }

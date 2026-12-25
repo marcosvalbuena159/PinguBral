@@ -1,0 +1,30 @@
+/* ═══════════════════════════════════════════════════════
+   SUPERVIVENCIA.CSS — HUD del modo Supervivencia (La Horda Negra)
+   Usa la base del HUD de 1 vs IA (modo_ia.css: #ia-hud, #ia-mm, .ia-pill) y añade lo propio.
+═══════════════════════════════════════════════════════ */
+
+/* paneles de arriba: solo tu personaje (la barra de vida SÍ se ve en este modo) */
+#game-wrap.sv-modo #h2{display:none;}
+#game-wrap.ia-modo.sv-modo #hud .hb{display:block;}
+#game-wrap.sv-modo #hud .hudp{min-width:150px;}
+
+/* marcador de oleada debajo del reloj */
+#sv-pel{top:46px;}
+#sv-pel::before{content:'';}
+
+/* barra del Rey Negro */
+.sv-boss{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:min(46%,330px);opacity:0;transition:opacity .25s;text-align:center;pointer-events:none;}
+.sv-boss.on{opacity:1;}
+.sv-boss-n{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:12px;color:#ffd7f6;text-shadow:0 1px 3px rgba(0,0,0,.85);margin-bottom:2px;}
+.sv-boss-b{height:9px;border-radius:6px;background:rgba(8,6,20,.78);border:1px solid rgba(255,47,208,.55);overflow:hidden;box-shadow:0 0 14px rgba(255,47,208,.35);}
+.sv-boss-f{height:100%;width:100%;background:linear-gradient(90deg,#8a1c7a,#ff2fd0);transition:width .12s linear;}
+
+/* selección de personaje: la caja informativa del modo */
+.cs-difbox .cs-dif-t b{color:#ffd166;font-weight:400;}
+
+@media (max-width:900px){
+  #sv-pel{top:42px;}
+  .sv-boss{top:62px;width:min(54%,240px);}
+  .sv-boss-n{font-size:10px;}
+  .sv-boss-b{height:7px;}
+}

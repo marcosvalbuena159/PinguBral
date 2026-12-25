@@ -1,0 +1,134 @@
+/* ═══════════════════════════════════════════════════════
+   CARTAS.CSS — interfaz del modo cartas (estilo Card-Jitsu)
+   Arriba cada personaje, debajo de cada uno su mano de cartas.
+   También define la CARTA, que reutiliza la guarida.
+═══════════════════════════════════════════════════════ */
+
+/* ── LA CARTA ── (todo escala con su ancho: container queries) */
+.carta{
+  container-type:inline-size;position:relative;width:100%;aspect-ratio:5/7;
+  border-radius:9%/6.5%;padding:5%;display:flex;flex-direction:column;gap:2.5%;
+  background:linear-gradient(165deg,rgba(18,24,50,.98),rgba(6,8,20,.98));
+  border:2px solid var(--pj,#5ab0ff);box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 0 18px color-mix(in srgb,var(--pj,#5ab0ff) 18%,transparent);
+  color:#fff;overflow:hidden;user-select:none;transition:transform .15s,box-shadow .15s;
+}
+.carta.nv-medio{box-shadow:0 4px 14px rgba(0,0,0,.5),0 0 12px color-mix(in srgb,var(--pj) 40%,transparent);}
+.carta.nv-alto{border-color:#ffd060;box-shadow:0 0 16px rgba(255,208,96,.5),inset 0 0 18px rgba(255,208,96,.12);}
+.carta.sel{transform:translateY(-8px) scale(1.06);box-shadow:0 0 20px var(--pj),0 8px 18px rgba(0,0,0,.6);z-index:5;}
+.carta-nivel{position:absolute;top:4cqw;right:4cqw;z-index:3;font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:10cqw;background:rgba(0,0,0,.65);border:1px solid rgba(255,208,96,.5);color:#ffd060;border-radius:6cqw;padding:1cqw 5cqw;}
+.carta-arte{flex:1;min-height:0;border-radius:6cqw;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--pj) 33%,transparent),transparent 72%);}
+.carta-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.carta-emoji{font-size:38cqw;line-height:1;}
+.carta-nombre{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:11cqw;text-align:center;color:var(--pj);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.carta-cat{font-size:7.5cqw;font-weight:700;text-align:center;letter-spacing:.3px;}
+.carta-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw 3cqw;}
+.cs-fila{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06);border-radius:4cqw;padding:1.2cqw 4cqw;font-size:9cqw;}
+.cs-fila b{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-weight:400;}
+.cs-fila.hl{background:color-mix(in srgb,var(--pj) 45%,transparent);outline:1.5px solid var(--pj);box-shadow:0 0 8px var(--pj);}
+.carta.dorso{border-color:#5a78c8;background:repeating-linear-gradient(45deg,#14204a,#14204a 8px,#1a2a5e 8px,#1a2a5e 16px);}
+.carta-dorso-in{margin:auto;font-size:34cqw;opacity:.8;}
+
+/* ── PANTALLA ── */
+#cartas-wrap{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,rgba(30,40,110,.5),#04050f 70%);overflow-y:auto;}
+#cartas-wrap.hidden{display:none!important;}
+.ct-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;flex-shrink:0;}
+#ct-ronda{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:18px;}
+#ct-asp{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:5px 14px;}
+.ct-mesa{flex:1;display:grid;grid-template-columns:1fr minmax(250px,340px) 1fr;gap:14px;padding:6px 16px 18px;align-items:start;max-width:1400px;width:100%;margin:0 auto;}
+
+/* ── Cada lado: personaje + marcador + mano ── */
+.ct-lado{display:flex;flex-direction:column;gap:12px;min-width:0;}
+.ct-av{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 14px;transition:all .2s;}
+.ct-p2 .ct-av{flex-direction:row-reverse;text-align:right;}
+.ct-av.turno{border-color:var(--pj);box-shadow:0 0 20px color-mix(in srgb,var(--pj) 45%,transparent);}
+.ct-av-art{width:78px;height:78px;border-radius:50%;overflow:hidden;position:relative;border:3px solid var(--pj);background:radial-gradient(circle,color-mix(in srgb,var(--pj) 40%,transparent),#0a0e20);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ct-av-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.ct-av-emoji{font-size:44px;line-height:1;}
+.ct-av-j{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.4);font-weight:700;}
+.ct-av-pj{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:20px;color:var(--pj);}
+
+/* Marcador: 4 aspectos × 3 puntos */
+.ct-marcador{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.ct-m-fila{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:5px 10px;font-size:16px;}
+.ct-m-fila.act{border-color:#ffd060;background:rgba(255,208,96,.08);}
+.ct-m-fila div{display:flex;gap:4px;}
+.pip{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);display:block;}
+.pip.on{background:#ffd060;border-color:#ffd060;box-shadow:0 0 8px #ffd060;}
+
+/* Mano */
+.ct-mano{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:10px;}
+.mano-c{width:calc(20% - 7px);min-width:62px;cursor:default;}
+.ct-lado .mano-c[onclick]{cursor:pointer;}
+.ct-lado .mano-c[onclick]:hover .carta{transform:translateY(-6px);}
+
+/* ── Centro ── */
+.ct-centro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-height:300px;padding:10px 0;}
+.ct-msg{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:19px;line-height:1.25;}
+.ct-sub{font-size:12px;color:rgba(255,255,255,.5);}
+.ct-aspectos{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;}
+.ct-asp-btn{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:14px;color:#fff;padding:16px 8px;border-radius:14px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,rgba(0,0,0,.4));cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .15s;}
+.ct-asp-btn span{font-size:28px;}
+.ct-asp-btn:hover{background:color-mix(in srgb,var(--c) 35%,rgba(0,0,0,.4));transform:translateY(-3px);}
+.ct-centro .btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* Duelo (revelación) */
+.ct-duelo{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;}
+.ct-duelo-c{width:clamp(96px,13vw,150px);position:relative;text-align:center;}
+.ct-vs{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:20px;color:#ffd060;}
+.ct-val{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:30px;margin-top:6px;}
+.ct-duelo-c.gana .carta{box-shadow:0 0 26px #66ff88;border-color:#66ff88;}
+.ct-duelo-c.gana .ct-val{color:#66ff88;}
+.ct-duelo-c.pierde{opacity:.55;}
+.flip{animation:voltear .55s ease both;}
+.ct-duelo-c.flip:nth-child(3){animation-delay:.25s;}
+@keyframes voltear{from{transform:rotateY(90deg) scale(.8);opacity:0;}to{transform:none;opacity:1;}}
+
+/* Fin de partida */
+#ct-fin{position:absolute;inset:0;z-index:50;background:rgba(0,0,8,.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;position:fixed;}
+#ct-fin.hidden{display:none!important;}
+.ct-fin-box{background:rgba(4,5,15,.96);border:1.5px solid rgba(255,208,96,.4);border-radius:16px;padding:28px 36px;text-align:center;max-width:90vw;}
+.ct-fin-box h2{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:30px;margin-bottom:6px;}
+.ct-fin-box p{color:rgba(255,255,255,.55);font-size:13px;margin-bottom:18px;}
+.rbtns{display:flex;gap:8px;justify-content:center;}
+
+/* ── CELULAR / PANTALLA ANGOSTA ── */
+@media (max-width:700px){
+  .ct-mesa{grid-template-columns:1fr;gap:10px;padding:4px 12px 90px;}
+  .ct-centro{position:sticky;bottom:0;z-index:10;min-height:0;background:rgba(4,5,15,.96);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;gap:8px;box-shadow:0 -6px 20px rgba(0,0,0,.6);}
+  .ct-msg{font-size:15px;}
+  .ct-aspectos{grid-template-columns:repeat(4,1fr);gap:6px;}
+  .ct-asp-btn{font-size:10px;padding:8px 2px;border-radius:10px;}
+  .ct-asp-btn span{font-size:20px;}
+  .ct-av-art{width:56px;height:56px;}
+  .ct-av-emoji{font-size:32px;}
+  .ct-av-pj{font-size:16px;}
+  .ct-marcador{grid-template-columns:repeat(4,1fr);}
+  .ct-m-fila{flex-direction:column;gap:3px;padding:4px;font-size:14px;}
+  .mano-c{width:calc(20% - 7px);min-width:0;}
+  .ct-duelo-c{width:clamp(80px,26vw,120px);}
+  .ct-val{font-size:22px;}
+}
+
+/* ── CELULAR HORIZONTAL (poca altura): 2 columnas + barra central abajo ── */
+@media (max-height:520px) and (orientation:landscape){
+  .ct-top{padding:4px 12px;}
+  #ct-ronda{font-size:15px;}
+  .ct-mesa{grid-template-columns:1fr 1fr;gap:6px 10px;padding:0 10px 84px;}
+  .ct-lado{gap:6px;}
+  .ct-centro{grid-column:1/-1;order:3;position:fixed;left:8px;right:8px;bottom:6px;z-index:10;min-height:0;flex-direction:row;flex-wrap:wrap;justify-content:center;background:rgba(4,5,15,.96);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px 10px;gap:8px;}
+  .ct-msg{font-size:13px;}
+  .ct-aspectos{grid-template-columns:repeat(4,1fr);width:auto;flex:1;min-width:300px;}
+  .ct-asp-btn{flex-direction:row;gap:6px;padding:6px 4px;font-size:10px;}
+  .ct-asp-btn span{font-size:16px;}
+  .ct-av{padding:5px 10px;}
+  .ct-av-art{width:42px;height:42px;border-width:2px;}
+  .ct-av-emoji{font-size:26px;}
+  .ct-av-pj{font-size:15px;}
+  .ct-marcador{grid-template-columns:repeat(4,1fr);}
+  .ct-m-fila{padding:2px 4px;font-size:12px;gap:4px;}
+  .pip{width:8px;height:8px;}
+  .ct-mano{padding-top:2px;gap:5px;}
+  .mano-c{width:calc(20% - 5px);}
+  .ct-duelo-c{width:clamp(64px,10vw,90px);}
+  .ct-val{font-size:18px;margin-top:2px;}
+}

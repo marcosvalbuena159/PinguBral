@@ -1,0 +1,3 @@
+/* HEILIN — estilos propios del personaje (guarida + carta) */
+[data-pj="heilin"] { --pj:#e05cff; --pj-glow:#e05cff55; }
+.carta[data-pj="heilin"] .carta-arte { background:radial-gradient(circle at 50% 35%, #e05cff55, #2b304014 70%, transparent); }

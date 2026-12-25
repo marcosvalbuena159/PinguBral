@@ -1,0 +1,29 @@
+/* ═══════════════════════════════════════════════════════
+   ONLINE.CSS — sala online 1 vs 1 y avisos dentro de la partida
+═══════════════════════════════════════════════════════ */
+.net-wrap{max-width:560px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+.net-box{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+.net-box.hidden,#net-resp.hidden{display:none!important;}
+#net-resp{display:flex;flex-direction:column;gap:10px;align-items:flex-start;width:100%;}
+.net-p{font-size:13px;line-height:1.5;color:rgba(255,255,255,.8);}
+.net-nota{font-size:11px;color:rgba(255,255,255,.45);}
+.net-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.net-paso{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#fff;}
+.net-paso span{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ff8a4c,#ff6b9d);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.net-ta{width:100%;box-sizing:border-box;resize:vertical;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#cfe6ff;font:11px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:8px 10px;word-break:break-all;}
+.net-estado{min-height:18px;font-size:12px;font-weight:700;color:rgba(255,255,255,.7);}
+.net-cancel{align-self:flex-start;}
+/* selección de personaje online */
+.net-sel{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:rgba(255,255,255,.75);background:rgba(90,176,255,.1);border:1px solid rgba(90,176,255,.3);border-radius:12px;padding:8px 12px;margin-bottom:10px;}
+.net-sel.hidden{display:none!important;}
+#page-charsel.net .cs-tgts .cs-tgt{display:none;}
+#page-charsel.net-guest .cs-escbox{display:none;}
+/* dentro de la partida */
+#net-ping{display:none;position:absolute;top:50px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:rgba(255,255,255,.4);pointer-events:none;z-index:11;}
+#game-wrap.net #net-ping{display:block;}
+#game-wrap:not(.net) .c-net{display:none;}
+#game-wrap.net .c-off{display:none;}
+#net-aviso{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(6,4,20,.72);backdrop-filter:blur(3px);text-align:center;padding:20px;}
+#net-aviso.hidden{display:none!important;}
+#net-aviso .na-t{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:22px;color:#fff;}
+#net-aviso .na-s{font-size:12px;color:rgba(255,255,255,.6);max-width:360px;}

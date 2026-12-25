@@ -1,0 +1,239 @@
+/* ═══════════════════════════════════════════════════════
+   MAIN.CSS — entrada al juego · menú principal · selección de modo
+   (+ estilos compartidos: botones, navegación, selección de personajes)
+═══════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#060717;font-family:'Nunito',sans-serif;color:#fff;}
+
+/* ══════ SHARED ══════ */
+.hidden{display:none!important;}
+.btn{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:15px;border:none;border-radius:11px;padding:9px 24px;cursor:pointer;transition:all .13s;color:#fff;}
+.btn:hover{filter:brightness(1.1);transform:scale(1.03);}
+.btn:active{transform:scale(.97);}
+.btn-p{background:linear-gradient(135deg,#3a7fff,#6044ff);box-shadow:0 3px 14px rgba(60,100,255,.32);}
+.btn-s{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);}
+.btn-sm{font-size:11px;padding:5px 14px;border-radius:8px;}
+.btn-gold{background:linear-gradient(135deg,#c8960c,#e8c44a,#a07008);color:#1a0800;border-radius:13px;}
+.btn-gold:hover{box-shadow:0 4px 20px rgba(200,160,10,.55);}
+
+/* ── ENTRADA AL JUEGO ── */
+/* ══════ AUTH SCREENS (full-page, no dashboard) ══════ */
+.auth-screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:200;background:#000;}
+#login-bg,#reg-bg{position:absolute;inset:0;overflow:hidden;}
+.aurora{position:absolute;border-radius:50%;filter:blur(80px);animation:auroraPulse 6s ease-in-out infinite;}
+.a1{width:700px;height:400px;background:rgba(40,80,200,.18);top:-100px;left:-100px;}
+.a2{width:500px;height:500px;background:rgba(80,20,160,.14);top:50px;right:-80px;animation-delay:2s;}
+.a3{width:600px;height:300px;background:rgba(20,100,180,.12);bottom:0;left:200px;animation-delay:4s;}
+@keyframes auroraPulse{0%,100%{opacity:.6;transform:scale(1);}50%{opacity:1;transform:scale(1.08);}}
+.hexgrid{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpolygon points='28,2 54,16 54,44 28,58 2,44 2,16' fill='none' stroke='rgba(100,160,255,0.06)' stroke-width='1'/%3E%3C/svg%3E");opacity:.8;}
+#login-chars{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:800px;display:flex;align-items:flex-end;justify-content:center;}
+.lchar{font-size:88px;line-height:1;animation:charFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(100,180,255,.3));}
+@keyframes charFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+#login-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px;}
+.auth-logo{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:66px;letter-spacing:3px;line-height:1;text-align:center;background:linear-gradient(135deg,#7ab8ff,#fff,#ffd060);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 26px rgba(120,180,255,.5));}
+.auth-sub{font-size:13px;letter-spacing:12px;color:rgba(200,220,255,.45);font-weight:900;text-transform:uppercase;}
+.auth-div{width:260px;height:1px;background:linear-gradient(90deg,transparent,rgba(100,160,255,.4),transparent);margin:4px 0;}
+.auth-tag{font-size:11px;color:rgba(200,220,255,.38);letter-spacing:2px;text-transform:uppercase;}
+.lform{display:flex;flex-direction:column;gap:9px;width:310px;margin-top:6px;}
+.linput{background:rgba(255,255,255,.06);border:1px solid rgba(100,160,255,.22);border-radius:10px;padding:12px 15px;color:#fff;font-size:13px;font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s;}
+.linput::placeholder{color:rgba(255,255,255,.28);}
+.linput:focus{border-color:rgba(100,160,255,.6);background:rgba(255,255,255,.09);}
+.lerr{font-size:10px;color:#ff6666;text-align:center;min-height:14px;}
+.auth-ver{position:absolute;bottom:10px;right:14px;font-size:8px;color:rgba(255,255,255,.12);}
+#auth-bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#5ab0ff,#a060ff,#ff6060,#ffa020,transparent);}
+
+/* ── ESTRUCTURA (barra superior, navegación, contenido) ── */
+#dashboard{position:fixed;inset:0;display:flex;flex-direction:column;z-index:1;}
+#dashboard.hidden{display:none!important;}
+#topbar{height:52px;background:linear-gradient(180deg,rgba(0,8,24,.97) 0%,rgba(0,6,18,.92) 100%);border-bottom:1px solid rgba(100,160,255,.1);display:flex;align-items:center;padding:0 18px;gap:14px;flex-shrink:0;z-index:100;position:relative;}
+#tb-logo{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:22px;background:linear-gradient(135deg,#7ab8ff,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;white-space:nowrap;}
+.tb-sep{width:1px;height:22px;background:rgba(255,255,255,.1);flex-shrink:0;}
+#tb-name{font-size:13px;font-weight:700;color:rgba(255,255,255,.75);white-space:nowrap;}
+/* profile pill */
+#tb-profile{display:flex;align-items:center;gap:8px;cursor:pointer;padding:5px 12px 5px 8px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:all .14s;flex-shrink:0;}
+#tb-profile:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);}
+.tb-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3a7fff,#6044ff);display:flex;align-items:center;justify-content:center;font-size:14px;}
+#tb-pname{font-size:12px;font-weight:700;color:#fff;}
+#body{display:flex;flex:1;overflow:hidden;}
+#sidebar{width:210px;background:linear-gradient(180deg,rgba(0,6,20,.95) 0%,rgba(0,4,14,.95) 100%);border-right:1px solid rgba(100,160,255,.07);display:flex;flex-direction:column;padding:14px 0;flex-shrink:0;overflow-y:auto;}
+.snav{display:flex;align-items:center;gap:12px;padding:11px 18px;cursor:pointer;transition:all .13s;color:rgba(255,255,255,.45);font-size:13px;font-weight:700;border-left:3px solid transparent;}
+.snav:hover{color:#fff;background:rgba(255,255,255,.05);border-left-color:rgba(80,140,255,.3);}
+.snav.active{color:#fff;background:rgba(80,140,255,.15);border-left-color:#5ab0ff;}
+.snav .ni{font-size:18px;width:24px;text-align:center;}
+.snav-sep{height:1px;background:rgba(255,255,255,.05);margin:8px 16px;}
+.snav-label{font-size:8px;color:rgba(255,255,255,.2);font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 18px;margin-top:4px;}
+#content{flex:1;overflow-y:auto;position:relative;background:radial-gradient(ellipse at 30% 20%,rgba(20,40,120,.2) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(60,10,120,.15) 0%,transparent 60%),#04050f;}
+.page{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;padding:24px 28px 24px 28px;}
+.page.hidden{display:none!important;}
+.page>*{flex-shrink:0;}
+.page-header{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-shrink:0;}
+.page-title{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:26px;color:#fff;}
+.page-sub{font-size:11px;color:rgba(255,255,255,.38);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+
+/* ── MENÚ PRINCIPAL ── */
+/* ── HOME FULLSCREEN ── */
+.home-fullscreen{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0!important;margin:0!important;height:calc(100vh - 46px);}
+/* Fondo */
+.home-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(20,30,80,.9) 0%,rgba(4,6,18,1) 70%);background-size:cover;background-position:center;transition:opacity .4s;}
+.home-bg-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,rgba(0,0,0,.0) 30%,rgba(0,0,0,.0) 50%,rgba(4,6,18,.7) 80%,rgba(4,6,18,.95) 100%);}
+.home-bg-btn{position:absolute;top:14px;right:14px;z-index:10;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;color:rgba(255,255,255,.7);backdrop-filter:blur(6px);transition:all .14s;}
+.home-bg-btn:hover{background:rgba(0,0,0,.65);color:#fff;border-color:rgba(255,255,255,.35);}
+/* Título */
+.home-title-block{position:absolute;top:24px;left:28px;z-index:5;}
+.home-game-title{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:36px;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8);line-height:1;}
+.home-game-sub{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1.2px;margin-top:4px;}
+/* Panel inferior derecha */
+.home-bottom-right{position:absolute;bottom:28px;right:28px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:12px;min-width:280px;max-width:320px;}
+.home-play-btn{background:linear-gradient(135deg,#ffd060,#c8960c);border:none;border-radius:14px;padding:16px 0;font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:22px;color:#1a0800;cursor:pointer;transition:all .16s;width:100%;text-align:center;box-shadow:0 4px 22px rgba(200,160,10,.5);letter-spacing:.5px;}
+.home-play-btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,160,10,.65);}
+/* ── PAGE HOME override ──────────────────────────────── */
+#page-home {
+  padding: 0 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── FONDO CINEMATICO ────────────────────────────────── */
+#home-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(30,70,200,.28) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(80,10,160,.22) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 90%, rgba(10,60,160,.18) 0%, transparent 40%),
+    #04050f;
+  overflow: hidden;
+}
+
+/* partículas de fondo animadas */
+#home-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 25%, rgba(90,176,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 60%, rgba(100,160,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 20%, rgba(120,100,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 70%, rgba(80,200,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 85%, rgba(100,80,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 40%, rgba(80,160,255,.35) 0%, transparent 100%);
+  animation: starsFloat 12s ease-in-out infinite alternate;
+}
+
+@keyframes starsFloat {
+  0%   { transform: translateY(0) translateX(0); }
+  100% { transform: translateY(-14px) translateX(6px); }
+}
+
+/* copos de nieve flotantes */
+#home-bg::after {
+  content: '❄️';
+  position: absolute;
+  font-size: 11px;
+  opacity: .08;
+  top: 18%;
+  left: 12%;
+  animation: snowDrift1 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes snowDrift1 {
+  0%,100% { transform: translateY(0) rotate(0deg); opacity: .06; }
+  50%      { transform: translateY(20px) rotate(180deg); opacity: .12; }
+}
+
+/* ── SELECCIÓN DE MODO (hexágonos) ── */
+.hex-wrap{display:flex;gap:22px;flex-wrap:wrap;margin-top:8px;}
+.hex-card{position:relative;cursor:pointer;transition:transform .17s;}
+.hex-card:hover:not(.locked){transform:scale(1.06);}
+.hex-card .hc-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;}
+.hci-icon{font-size:28px;line-height:1;}
+.hci-name{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:12px;color:#fff;text-align:center;}
+.hci-desc{font-size:8px;color:rgba(255,255,255,.4);text-align:center;line-height:1.3;}
+.hex-card.locked .hc-inner{opacity:.5;}
+.hex-card.locked::after{content:'🔒';position:absolute;top:8px;right:16px;font-size:13px;}
+
+/* ═══════════ AJUSTES NUEVOS ═══════════ */
+/* Login / registro */
+.btn-jugar{font-size:18px;padding:14px 0;width:100%;}
+.lform-row{display:flex;gap:7px;}
+.lform-row .btn{flex:1;font-size:11px;}
+.reg-fondo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(10,20,60,.7) 0%,rgba(0,2,12,.98) 70%);}
+.reg-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.reg-box .lform{margin-top:0;}
+.reg-box .btn-gold{font-size:15px;padding:12px 0;width:100%;}
+.reg-titulo{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:32px;background:linear-gradient(135deg,#7ab8ff,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.reg-sub{font-size:11px;color:rgba(255,255,255,.32);}
+
+/* Barra superior simple */
+.tb-salir{margin-left:auto;}
+#dashboard{height:100dvh;}
+#tb-profile{cursor:default;}
+
+/* Navegación lateral */
+.snav .nt{white-space:nowrap;}
+#sidebar{padding-top:18px;}
+
+/* Menú principal: el botón JUGAR abajo a la derecha */
+.home-fullscreen{height:100%;}
+.home-bottom-right{min-width:240px;max-width:300px;}
+
+/* Selección de modo */
+.mode-tabs{display:flex;gap:4px;background:rgba(255,255,255,.05);border-radius:10px;padding:4px;max-width:360px;margin-bottom:24px;}
+.mode-tab{flex:1;padding:9px 20px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;color:rgba(255,255,255,.45);text-align:center;transition:all .14s;}
+.mode-tab.active{color:#fff;background:rgba(80,140,255,.22);}
+
+/* Selección de personajes (Arena y Cartas) */
+.cs-tgts{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;}
+.cs-tgt{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:13px;padding:8px 18px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);cursor:pointer;}
+.cs-tgt[data-t="1"].active{background:rgba(96,170,255,.22);border-color:#60aaff;color:#fff;}
+.cs-tgt[data-t="2"].active{background:rgba(255,128,96,.22);border-color:#ff8060;color:#fff;}
+.cs-hint{font-size:10px;color:rgba(255,255,255,.3);}
+.cs-cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.cs-cat{padding:6px 12px;font-size:11px;font-weight:700;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:rgba(255,255,255,.5);cursor:pointer;font-family:inherit;}
+.cs-cat.active{background:rgba(200,170,100,.14);border-color:rgba(200,170,100,.45);color:#c8aa64;}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-width:1100px;}
+.cc2{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.1);border-radius:14px;padding:8px;text-align:center;cursor:pointer;transition:all .17s;position:relative;}
+.cc2:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07);}
+.cc2.sp1{border-color:#60aaff;box-shadow:0 0 18px rgba(60,140,255,.38);background:rgba(60,140,255,.08);}
+.cc2.sp2{border-color:#ff8060;box-shadow:0 0 18px rgba(255,100,60,.38);background:rgba(255,100,60,.08);}
+.cc2-art{aspect-ratio:1/1;border-radius:10px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 40%,var(--pj,#335)33,transparent 75%);display:flex;align-items:center;justify-content:center;margin-bottom:6px;}
+.cc2-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.cc2-emoji{font-size:44px;line-height:1;}
+.badge2{position:absolute;top:-8px;right:-8px;border-radius:20px;padding:2px 8px;font-size:9px;font-weight:700;color:#fff;z-index:3;}
+.cc2 .cn2{font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:13px;}
+.cc2 .ccls2{font-size:8px;margin-top:2px;letter-spacing:.8px;text-transform:uppercase;font-weight:700;}
+.cs-info{display:flex;gap:14px;margin-top:16px;align-items:center;flex-wrap:wrap;}
+.sib2{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:8px 18px;text-align:center;}
+.sib2 span:first-child{display:block;font-size:10px;color:rgba(255,255,255,.38);}
+.sib2 span:last-child{font-size:13px;font-weight:700;color:#fff;}
+#fight-btn{font-size:15px;padding:10px 28px;}
+#fight-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* Aviso */
+#pb-toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:rgba(10,14,30,.96);border:1px solid rgba(255,255,255,.15);font-family:'Fredoka One','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:14px;padding:11px 24px;border-radius:10px;z-index:9999;transition:opacity .3s;pointer-events:none;backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.5);}
+
+/* ═══════════ CELULAR ═══════════ */
+@media (max-width:760px), (max-height:500px) and (pointer:coarse){
+  #topbar{height:46px;padding:0 12px;gap:10px;}
+  #tb-logo{font-size:18px;}
+  #body{flex-direction:column-reverse;}                 /* la navegación pasa abajo */
+  #sidebar{width:100%;flex-direction:row;padding:0 0 env(safe-area-inset-bottom);border-right:none;border-top:1px solid rgba(100,160,255,.12);overflow:visible;}
+  .snav{flex:1;flex-direction:column;gap:2px;padding:8px 4px;font-size:10px;border-left:none;border-top:3px solid transparent;justify-content:center;}
+  .snav:hover,.snav.active{border-left-color:transparent;}
+  .snav.active{border-top-color:#5ab0ff;}
+  .snav .ni{font-size:20px;}
+  .page{padding:16px 14px;}
+  .page-title{font-size:21px;}
+  .auth-logo{font-size:46px;}
+  .lform{width:min(310px,86vw);}
+  .home-title-block{top:14px;left:16px;}
+  .home-game-title{font-size:28px;}
+  .home-bottom-right{left:16px;right:16px;bottom:20px;max-width:none;min-width:0;}
+  .hex-wrap{gap:12px;justify-content:center;}
+  .hex-card{transform:scale(.88);margin:-8px;}
+  .cs-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));}
+  .cc2-emoji{font-size:34px;}
+}

@@ -1,0 +1,3 @@
+/* KOVA — estilos propios del personaje (guarida + carta) */
+[data-pj="kova"] { --pj:#c8f06a; --pj-glow:#c8f06a55; }
+.carta[data-pj="kova"] .carta-arte { background:radial-gradient(circle at 50% 35%, #c8f06a55, #c8f06a0f 70%, transparent); }

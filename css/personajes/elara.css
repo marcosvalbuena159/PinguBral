@@ -1,0 +1,3 @@
+/* ELARA — estilos propios del personaje (guarida + carta) */
+[data-pj="elara"] { --pj:#5ab0ff; --pj-glow:#5ab0ff55; }
+.carta[data-pj="elara"] .carta-arte { background:radial-gradient(circle at 50% 35%, #5ab0ff55, #5ab0ff0f 70%, transparent); }

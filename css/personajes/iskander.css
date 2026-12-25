@@ -1,0 +1,3 @@
+/* ISKANDER — estilos propios del personaje (guarida + carta) */
+[data-pj="iskander"] { --pj:#b86bff; --pj-glow:#b86bff55; }
+.carta[data-pj="iskander"] .carta-arte { background:radial-gradient(circle at 50% 35%, #b86bff55, #2a1b3d14 70%, transparent); }
